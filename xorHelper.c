@@ -54,17 +54,15 @@ uint8_t* xorAgainstEncodedString_hexStrings(char* string1, char* string2, uint8_
 
     uint8_t rawString1Char;
     uint8_t rawString2Char;
-    uint8_t resultRawString[rawStringLength];
     int j =0;
     for(int i =0; i<hexStringLength;i+=2){
         rawString1Char = (dictionaryHexToRaw[hexString1[i]] << 4) | dictionaryHexToRaw[hexString1[i+1]];
         rawString2Char = (dictionaryHexToRaw[hexString2[i]] << 4) | dictionaryHexToRaw[hexString2[i+1]];
-        resultRawString[j] = rawString1Char ^ rawString2Char;
-        result[j] = resultRawString[j];
+        result[j] = rawString1Char ^ rawString2Char;
         j++;
         
     }
-    return resultRawString;
+    return result;
 }
 
 uint8_t* xorAgainstEncodedString_rawStrings(uint8_t* rawString1, uint8_t* rawString2, uint8_t* result, int rawStringLength){

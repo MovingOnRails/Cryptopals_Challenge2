@@ -23,7 +23,7 @@ uint8_t dictionaryHexToRaw[128] = {
         ['f'] = 15
     };
 
-uint8_t* hexStringToRawString(char* string, char result[]){
+uint8_t* hexStringToRawString(char* string, uint8_t* result){
     
     int hexStringLength = strlen(string);
     int rawStringLength = hexStringLength/2;
@@ -31,15 +31,13 @@ uint8_t* hexStringToRawString(char* string, char result[]){
     uint8_t rawStringChar;
     int j =0;
 
-    uint8_t* resultRawString[rawStringLength];
     for(int i =0; i<hexStringLength;i+=2){
         rawStringChar = (dictionaryHexToRaw[string[i]] << 4) | dictionaryHexToRaw[string[i+1]];
-        resultRawString[j] = rawStringChar;
-        result[j] = resultRawString[j];
+        result[j] = rawStringChar;
         j++;
         
     }
-    return resultRawString;
+    return result;
     
 }
 
@@ -69,15 +67,12 @@ uint8_t* xorAgainstEncodedString_hexStrings(char* string1, char* string2, uint8_
     return resultRawString;
 }
 
-uint8_t* xorAgainstEncodedString_rawStrings(char string1[], char string2[], uint8_t result[], int rawStringLength){
+uint8_t* xorAgainstEncodedString_rawStrings(uint8_t* rawString1, uint8_t* rawString2, uint8_t* result, int rawStringLength){
 
     //printf("rawStringLength: %i\n",rawStringLength);
 
-    uint8_t resultRawString[rawStringLength];
-
     for(int i =0; i<rawStringLength;i++){
-        resultRawString[i] = string1[i] ^ string2[i];
-        result[i] = resultRawString[i];
+        result[i] = rawString1[i] ^ rawString2[i];
     }
-    return resultRawString;
+    return result;
 }

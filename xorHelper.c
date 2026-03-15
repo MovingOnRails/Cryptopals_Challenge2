@@ -70,7 +70,22 @@ uint8_t* xorAgainstEncodedString_rawStrings(uint8_t* rawString1, uint8_t* rawStr
     //printf("rawStringLength: %i\n",rawStringLength);
 
     for(int i =0; i<rawStringLength;i++){
-        result[i] = rawString1[i] ^ rawString2[i];
+        uint8_t char1 = rawString1[i];
+        uint8_t char2 = rawString2[i];
+        result[i] = char1 ^ char2;
     }
+    return result;
+}
+
+unsigned char* xorRawStrings(unsigned char* rawString1, unsigned char* rawString2, int length){
+
+    unsigned char* result = malloc(length);
+
+    for(int i =0; i<length;i++){
+        uint8_t char1 = rawString1[i];
+        uint8_t char2 = rawString2[i];
+        result[i] = char1 ^ char2;
+    }
+
     return result;
 }

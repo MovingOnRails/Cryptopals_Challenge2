@@ -23,7 +23,7 @@ uint8_t dictionaryHexToRaw[128] = {
         ['f'] = 15
     };
 
-uint8_t* hexStringToRawString(char* string, uint8_t* result){
+uint8_t* hexStringToRawString(char* string, uint8_t* result, int* count){
     
     int hexStringLength = strlen(string);
     int rawStringLength = hexStringLength/2;
@@ -37,6 +37,7 @@ uint8_t* hexStringToRawString(char* string, uint8_t* result){
         j++;
         
     }
+    *count = rawStringLength;
     return result;
     
 }
